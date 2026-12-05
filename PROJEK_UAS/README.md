@@ -29,14 +29,6 @@ Kolom yang dibutuhkan: Title, FullText, Url.
 
 Klasifikasi: 28.431 artikel setelah teks kosong, duplikat, dan konflik label dibuang. Untuk kelas hoaks, teks hanya berasal dari judul dan bagian NARASI klaim (bagian klarifikasi tidak dipakai agar label tidak mudah ditebak). Temu kembali: bagian PENJELASAN dan ringkasan artikel TurnBackHoax menjadi dokumen klarifikasi; bagian NARASI menjadi sumber 50 kueri yang diparafrase manual. Berkas parafrase_50_kueri.csv (dihasilkan oleh notebook) berisi 50 kueri parafrase beserta dokumen relevannya.
 
-Struktur Repository: . 
-├── Baseline_fix.ipynb ├── parafrase_50_kueri.csv
-├── dataset_cnn_10k.xlsx CNN Indonesia 
-├── dataset_kompas_4k.xlsx Kompas 
-├── dataset_tempo_6k.xlsx Tempo 0 
-├── dataset_turnbackhoax_10k.xlsx T
-└── README.md
-
 Panduan Menjalankan:
 Prasyarat Python 3.9 atau lebih baru Jupyter Notebook / JupyterLab / VS Code
 Instal dependensi bash pip install numpy pandas matplotlib scikit-learn nltk Sastrawi openpyxl jupyter openpyxl diperlukan untuk membaca berkas .xlsx. Daftar stopword NLTK (bahasa Indonesia) diunduh otomatis saat sel pertama dijalankan.
