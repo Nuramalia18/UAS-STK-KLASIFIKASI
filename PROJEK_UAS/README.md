@@ -1,1 +1,50 @@
 # UAS-STK-KLASIFIKASI
+Klasifikasi Berita Politik dan Pencarian Dokumen Klarifikasi Hoaks
+
+Proyek UAS Statistika (STK) yang membandingkan metode klasifikasi dan temu kembali informasi pada berita politik berbahasa Indonesia. Penelitian dibagi menjadi dua eksperimen terpisah yang memakai pra-pemrosesan dan representasi teks (TF-IDF) yang sama.
+
+Deskripsi: Hoaks politik sering disebarkan ulang dengan kata dan susunan kalimat yang berbeda, sehingga klarifikasinya sulit ditemukan. Proyek ini menguji dua hal:
+
+Eksperimen Tujuan Metode yang dibandingkan Metrik
+
+Klasifikasi berita Membedakan berita fakta (0) dan hoaks (1) Multinomial Naive Bayes (MNB), Support Vector Machine (SVM), Logistic Regression Accuracy, Precision, Recall, F1-score (hoaks sebagai kelas positif)
+Temu kembali dokumen klarifikasi Menemukan dokumen klarifikasi dari klaim yang diparafrase TF-IDF + Cosine Similarity vs TF-IDF + Weighted Jaccard Similarity Precision@5, Recall@5, MRR
+Setiap eksperimen hanya mengubah satu variabel (algoritma klasifikasi pada Eksperimen 1, ukuran kemiripan pada Eksperimen 2); variabel lain dijaga tetap.
+
+Ringkasan Hasil: Eksperimen 1 (data uji 20%, 5.687 artikel): Algoritma Accuracy Precision Hoaks Recall Hoaks F1 Hoaks MNB 92,84% 98,75% 73,77% 84,45% SVM 98,98% 98,26% 97,86% 98,06% Logistic Regression 98,61% 97,91% 96,80% 97,35% Urutan yang sama konsisten pada stratified 5-fold cross validation.
+
+Eksperimen 2 (50 kueri parafrase, 7.156 dokumen klarifikasi):
+
+Metode Precision@5 Recall@5 MRR@5 TF-IDF + Cosine Similarity 0,180 0,900 0,7107 TF-IDF + Weighted Jaccard Similarity 0,172 0,860 0,7233
+
+Selisih keduanya setara dua kueri dari 50, sehingga belum cukup untuk menyatakan salah satu lebih unggul. Karena tiap kueri hanya punya satu dokumen relevan, Precision@5 maksimum adalah 0,2.
+
+Catatan keterbatasan: semua berita fakta berasal dari CNN Indonesia, Kompas, dan Tempo, sedangkan semua hoaks berasal dari TurnBackHoax. Label dan sumber berimpit, sehingga akurasi tinggi kemungkinan sebagian mencerminkan perbedaan sumber dan gaya penulisan.
+
+Dataset: Dataset sekunder Indonesian Fact and Hoax Political News (Kaggle) https://www.kaggle.com/datasets/linkgish/indonesian-fact-and-hoax-political-news
+
+Berkas Sumber Label: dataset_cnn_10k.xlsx CNN Indonesia 0 (fakta) dataset_kompas_4k.xlsx Kompas 0 (fakta) dataset_tempo_6k.xlsx Tempo 0 (fakta) dataset_turnbackhoax_10k.xlsx TurnBackHoax.id (MAFINDO) 1 (hoaks)
+
+Kolom yang dibutuhkan: Title, FullText, Url.
+
+Klasifikasi: 28.431 artikel setelah teks kosong, duplikat, dan konflik label dibuang. Untuk kelas hoaks, teks hanya berasal dari judul dan bagian NARASI klaim (bagian klarifikasi tidak dipakai agar label tidak mudah ditebak). Temu kembali: bagian PENJELASAN dan ringkasan artikel TurnBackHoax menjadi dokumen klarifikasi; bagian NARASI menjadi sumber 50 kueri yang diparafrase manual. Berkas parafrase_50_kueri.csv (dihasilkan oleh notebook) berisi 50 kueri parafrase beserta dokumen relevannya.
+
+Struktur Repository: . 
+├── Baseline_fix.ipynb ├── parafrase_50_kueri.csv
+├── dataset_cnn_10k.xlsx CNN Indonesia 
+├── dataset_kompas_4k.xlsx Kompas 
+├── dataset_tempo_6k.xlsx Tempo 0 
+├── dataset_turnbackhoax_10k.xlsx T
+└── README.md
+
+Panduan Menjalankan:
+Prasyarat Python 3.9 atau lebih baru Jupyter Notebook / JupyterLab / VS Code
+Instal dependensi bash pip install numpy pandas matplotlib scikit-learn nltk Sastrawi openpyxl jupyter openpyxl diperlukan untuk membaca berkas .xlsx. Daftar stopword NLTK (bahasa Indonesia) diunduh otomatis saat sel pertama dijalankan.
+Siapkan data Letakkan keempat berkas .xlsx pada tabel Dataset di folder yang sama dengan notebook. 
+Jalankan notebook Buka notebook lalu pilih Run All. 
+Urutan isinya: Import library dan konfigurasi Memuat dan memeriksa dataset 
+Pra-pemrosesan (case folding, regex, tokenisasi, stopword, stemming Sastrawi) 
+Pembagian data 80:20 dan representasi TF-IDF 
+Eksperimen klasifikasi: MNB, SVM, Logistic Regression, perbandingan, dan stratified 5-fold cross validation 
+Eksperimen temu kembali: 50 kueri parafrase, Cosine vs Weighted Jaccard,
+evaluasi Precision@5 / Recall@5 / MRR@5 Proses stemming Sastrawi Pengaturan utama Parameter Nilai Pembagian data 80:20, stratified, random_state = 42 TF-IDF unigram, min_df = 2, max_df = 0.95, norma L2 MNB alpha = 1.0 SVM LinearSVC, C = 1.0 Logistic Regression C = 1.0, max_iter = 1000 Temu kembali top-k = 5
