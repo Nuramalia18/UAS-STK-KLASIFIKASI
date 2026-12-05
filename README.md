@@ -45,16 +45,6 @@ Klasifikasi: 28.431 artikel setelah teks kosong, duplikat, dan konflik label dib
 Temu kembali: bagian PENJELASAN dan ringkasan artikel TurnBackHoax menjadi dokumen klarifikasi; bagian NARASI menjadi sumber 50 kueri yang diparafrase manual.
 Berkas parafrase_50_kueri.csv (dihasilkan oleh notebook) berisi 50 kueri parafrase beserta dokumen relevannya.
 
-Struktur Repository:
-.
-├── Baseline_fix.ipynb 
-├── parafrase_50_kueri.csv    
-├── dataset_cnn_10k.xlsx	CNN Indonesia	0 (fakta)
-├── dataset_kompas_4k.xlsx	Kompas	0 (fakta)
-├── dataset_tempo_6k.xlsx	Tempo	0 (fakta)
-├── dataset_turnbackhoax_10k.xlsx	TurnBackHoax.id (MAFINDO)	1 (hoaks)
-└── README.md
-
 Panduan Menjalankan:
 1. Prasyarat
 Python 3.9 atau lebih baru
@@ -65,7 +55,7 @@ pip install numpy pandas matplotlib scikit-learn nltk Sastrawi openpyxl jupyter
 openpyxl diperlukan untuk membaca berkas .xlsx. Daftar stopword NLTK (bahasa Indonesia) diunduh otomatis saat sel pertama dijalankan.
 
 3. Siapkan data
-Letakkan keempat berkas .xlsx pada tabel Dataset di folder yang sama dengan notebook. Jika berada di folder lain, ubah baris 
+Letakkan keempat berkas .xlsx pada tabel Dataset di folder yang sama dengan notebook. Jika berada di folder lain
 4. Jalankan notebook
 Buka notebook lalu pilih Run All. Urutan isinya:
 Import library dan konfigurasi
